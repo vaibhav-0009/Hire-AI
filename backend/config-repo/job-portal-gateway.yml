@@ -1,0 +1,67 @@
+server:
+  port: 5000
+  tomcat:
+    max-part-count: 500
+    max-part-header-size: 2KB
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        # User Service
+        - id: user-service
+          uri: lb://JOB-PORTAL-USER-SERVICE
+          predicates:
+            - Path=/auth/**, /api/users/**
+
+        # Company Service
+        - id: company-service
+          uri: lb://JOB-PORTAL-COMPANY-SERVICE
+          predicates:
+            - Path=/api/companies/**
+
+        # Job Service
+        - id: job-service
+          uri: lb://JOB-PORTAL-JOB-SERVICE
+          predicates:
+            - Path=/api/jobs/**, /api/categories/**, /api/skills/**
+
+        # Resume Service
+        - id: resume-service
+          uri: lb://JOB-PORTAL-RESUME-SERVICE
+          predicates:
+            - Path=/api/resumes/**
+
+        # Application Service
+        - id: application-service
+          uri: lb://JOB-PORTAL-APPLICATION-SERVICE
+          predicates:
+            - Path=/api/applications/**
+
+        # Preferences Service
+        - id: preferences-service
+          uri: lb://JOB-PORTAL-PREFERENCES-SERVICE
+          predicates:
+            - Path=/api/preferences/**
+
+        # Notification Service
+        - id: notification-service
+          uri: lb://JOB-PORTAL-NOTIFICATION-SERVICE
+          predicates:
+            - Path=/api/notifications/**
+
+        # AI Service
+        - id: ai-service
+          uri: lb://JOB-PORTAL-AI-SERVICE
+          predicates:
+            - Path=/api/ai/**
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+              - "http://localhost:5174"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true

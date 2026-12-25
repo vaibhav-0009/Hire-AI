@@ -1,0 +1,18 @@
+server:
+  port: 6000
+  tomcat:
+    max-part-count: 500
+    max-part-header-size: 2KB
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY}
+    model: gemini-3.5-flash-lite
+    max-output-tokens: 8192
+    temperature: 0.7

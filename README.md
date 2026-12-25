@@ -1,6 +1,6 @@
-# NoirHire AI (`job-portal`) — Cloud-Native Microservices Platform
+# Hire AI (`job-portal`) — Cloud-Native Microservices Platform
 
-NoirHire AI is a full-stack, cloud-native job search, recruitment, and applicant tracking system built on a **Spring Boot / Spring Cloud microservices architecture**, **Apache Kafka** event streaming, **Redis** caching, **PostgreSQL** database-per-service isolation, **Google Gemini AI** cognitive services, and a **React + Vite + Redux Toolkit** frontend.
+Hire AI is a full-stack, cloud-native job search, recruitment, and applicant tracking system built on a **Spring Boot / Spring Cloud microservices architecture**, **Apache Kafka** event streaming, **Redis** caching, **PostgreSQL** database-per-service isolation, **Google Gemini AI** cognitive services, and a **React + Vite + Redux Toolkit** frontend.
 
 ---
 
